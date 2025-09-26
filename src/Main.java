@@ -1,15 +1,30 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        // Native metric
+        Measurement metric = new MetricMeasurement(1.0, 70.0, 25.0);
+        System.out.println("Metric: " + metric.getLength() + " m, "
+                + metric.getWeight() + " kg, "
+                + metric.getTemperature() + " °C");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        // Adapt Metric -> Imperial
+        ImperialData adaptedImperial = new MetricToImperialAdapter(metric);
+        System.out.printf("From Metric: %.3f ft, %.3f lb, %.1f °F%n",
+                adaptedImperial.getFeet(),
+                adaptedImperial.getPounds(),
+                adaptedImperial.getFahrenheit());
+
+        // Imperial data
+        ImperialData imperial = new ImperialData(3.0, 154.0, 77.0);
+        System.out.println("Imperial: " + imperial.getFeet() + " feet, "
+                + imperial.getPounds() + " pounds, "
+                + imperial.getFahrenheit() + " °F");
+
+        // Adapt Imperial -> Metric
+        Measurement adaptedMetric = new ImperialToMetricAdapter(imperial);
+        System.out.printf("From Imperial: %.3f m, %.3f kg, %.1f °C%n",
+                adaptedMetric.getLength(),
+                adaptedMetric.getWeight(),
+                adaptedMetric.getTemperature());
+
     }
 }
